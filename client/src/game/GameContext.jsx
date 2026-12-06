@@ -32,8 +32,11 @@ const loadSession = () => {
   }
 };
 
-// Jei klientas ir serveris talpinami skirtingose vietose, nurodykite VITE_SERVER_URL
-const socket = io(import.meta.env.VITE_SERVER_URL || undefined, { autoConnect: false });
+// Vercel Socket.IO funkcijoms reikia WebSocket transporto (vietoj ilgo apklausimo).
+const socket = io(import.meta.env.VITE_SERVER_URL || undefined, {
+  autoConnect: false,
+  transports: ['websocket'],
+});
 
 export function GameProvider({ children }) {
   const [connection, setConnection] = useState('connecting'); // connecting | online | offline

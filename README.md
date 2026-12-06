@@ -54,7 +54,7 @@ Kliente (tik jei serveris kitame adrese nei klientas): `client/.env` → `VITE_S
 
 ## Diegimas internete (kad žaistų skirtinguose tinkluose)
 
-Reikia hostingo, kuriame serveris veikia nuolat ir palaiko WebSocket (pvz. **Render**, **Railway**, **Fly.io**). Netinka „serverless“ paslaugos (Vercel, Netlify funkcijos), nes jose negalima laikyti ilgalaikio ryšio.
+Projektas turi Vercel Services konfigūraciją: `client` aptarnauja frontendą, o `server` priima `/api/*` ir `/socket.io/*` užklausas. Vercel Socket.IO ryšiui naudojamas WebSocket transportas.
 
 Paprasčiausias variantas, vienas servisas visam projektui:
 
@@ -67,6 +67,8 @@ Paprasčiausias variantas, vienas servisas visam projektui:
 Serveris pats aptarnaus sukompiliuotą klientą iš `client/dist`, todėl papildomų CORS nustatymų nereikia.
 
 **Svarbu:** aktyvūs žaidimai laikomi serverio atmintyje. Jei serveris persikrauna (pvz. naujas diegimas), vykstantys žaidimai nutrūksta. Nemokamuose planuose serveris gali „užmigti“, tad pirmas prisijungimas kartais užtrunka.
+
+Vercel funkcijos gali priimti WebSocket ryšius, tačiau jų egzemplioriai neturi bendros proceso atminties: skirtingų žaidėjų ryšiai ar pakartotiniai prisijungimai gali patekti į skirtingus egzempliorius. Kad Vercel diegime kambariai būtų patikimi, jų būseną ir įvykių perdavimą tarp ryšių reikia perkelti į bendrą saugyklą / pub-sub paslaugą. Kol to nėra, vienas nuolat veikiantis serverio procesas (pvz. Render, Railway ar Fly.io) yra tinkamesnis aktyviems žaidimams.
 
 ## Funkcijos
 

@@ -61,6 +61,11 @@ function saveGame(room) {
 const server = http.createServer(app);
 attachSocketServer(server, { clientUrl: CLIENT_URL, onGameEnded: saveGame });
 
-connectDB().finally(() => {
-  server.listen(PORT, () => console.log(`Mafijos serveris veikia: http://localhost:${PORT}`));
-});
+if (process.env.VERCEL) {
+  module.exports = server;
+  connectDB();
+} else {
+  connectDB().finally(() => {
+    server.listen(PORT, () => console.log(`Mafijos serveris veikia: http://localhost:${PORT}`));
+  });
+}
